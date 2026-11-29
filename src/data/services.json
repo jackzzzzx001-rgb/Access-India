@@ -1,0 +1,942 @@
+[
+ {
+  "id": 1,
+  "name": "Adyar Urban Primary Health Centre",
+  "cat": "health",
+  "type": "Clinic",
+  "area": "Adyar",
+  "dist": 0.8,
+  "hours": "Mon–Sat 8:00 AM – 4:00 PM",
+  "cost": "Free",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "female"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Any photo ID",
+   "Past prescriptions or reports (if any)"
+  ],
+  "elig": [
+   "Do you live in Chennai?",
+   "Do you need to see a doctor?"
+  ],
+  "bus": {
+   "stop": "Adyar Depot",
+   "routes": [
+    "5E",
+    "23C",
+    "M19B"
+   ]
+  },
+  "phone": "044 0000 1007",
+  "address": "Clinic, Adyar, Chennai (sample address)",
+  "desc": "Free check-ups, vaccinations, blood tests and basic medicines."
+ },
+ {
+  "id": 2,
+  "name": "T. Nagar Government Maternity Clinic",
+  "cat": "health",
+  "type": "Maternity clinic",
+  "area": "T. Nagar",
+  "dist": 1.2,
+  "hours": "Mon–Sat 8:00 AM – 4:00 PM",
+  "cost": "Free",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "female"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Pregnancy (MCP) card",
+   "Guardian or husband photo ID"
+  ],
+  "elig": [
+   "Are you pregnant or a new mother?",
+   "Do you live in Chennai?"
+  ],
+  "bus": {
+   "stop": "Panagal Park",
+   "routes": [
+    "11G",
+    "15B",
+    "27B"
+   ]
+  },
+  "phone": "044 0000 1014",
+  "address": "Maternity clinic, T. Nagar, Chennai (sample address)",
+  "desc": "Antenatal care, deliveries and newborn immunisation with women doctors."
+ },
+ {
+  "id": 3,
+  "name": "Velachery Community Health Clinic",
+  "cat": "health",
+  "type": "Clinic",
+  "area": "Velachery",
+  "dist": 1.6,
+  "hours": "Mon–Sat 8:00 AM – 1:00 PM",
+  "cost": "Free",
+  "acc": [
+   "wheel",
+   "stepfree"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Any photo ID",
+   "Past prescriptions or reports (if any)"
+  ],
+  "elig": [
+   "Do you live in Chennai?",
+   "Do you need to see a doctor?"
+  ],
+  "bus": {
+   "stop": "Velachery Check Post",
+   "routes": [
+    "19B",
+    "51",
+    "M51"
+   ]
+  },
+  "phone": "044 0000 1021",
+  "address": "Clinic, Velachery, Chennai (sample address)",
+  "desc": "General medicine, diabetes and blood pressure screening."
+ },
+ {
+  "id": 4,
+  "name": "Perambur General Hospital",
+  "cat": "health",
+  "type": "Hospital",
+  "area": "Perambur",
+  "dist": 2.4,
+  "hours": "Open 24 hours",
+  "cost": "Free for card holders",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "sign",
+   "female"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Any photo ID",
+   "Past prescriptions or reports (if any)"
+  ],
+  "elig": [
+   "Do you live in Chennai?",
+   "Do you need to see a doctor?"
+  ],
+  "bus": {
+   "stop": "Perambur Barracks Road",
+   "routes": [
+    "37",
+    "59",
+    "53E"
+   ]
+  },
+  "phone": "044 0000 1028",
+  "address": "Hospital, Perambur, Chennai (sample address)",
+  "desc": "24-hour emergency, surgery, X-ray and inpatient care."
+ },
+ {
+  "id": 5,
+  "name": "Adyar Eye Care & Vision Clinic",
+  "cat": "health",
+  "type": "Eye clinic",
+  "area": "Adyar",
+  "dist": 1.9,
+  "hours": "Mon–Sat 9:00 AM – 6:00 PM",
+  "cost": "₹50 registration",
+  "acc": [
+   "wheel",
+   "stepfree"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Any photo ID",
+   "Past prescriptions or reports (if any)"
+  ],
+  "elig": [
+   "Do you live in Chennai?",
+   "Do you need to see a doctor?"
+  ],
+  "bus": {
+   "stop": "Adyar Signal",
+   "routes": [
+    "5E",
+    "B18"
+   ]
+  },
+  "phone": "044 0000 1035",
+  "address": "Eye clinic, Adyar, Chennai (sample address)",
+  "desc": "Eye tests, spectacles support and cataract screening."
+ },
+ {
+  "id": 6,
+  "name": "Velachery Evening Family Clinic",
+  "cat": "health",
+  "type": "Clinic",
+  "area": "Velachery",
+  "dist": 0.9,
+  "hours": "Mon–Sat 4:00 PM – 9:00 PM",
+  "cost": "₹30 consultation",
+  "acc": [
+   "stepfree",
+   "female",
+   "evening"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Any photo ID",
+   "Past prescriptions or reports (if any)"
+  ],
+  "elig": [
+   "Do you live in Chennai?",
+   "Do you need to see a doctor?"
+  ],
+  "bus": {
+   "stop": "Velachery Bypass Road",
+   "routes": [
+    "19B",
+    "M51"
+   ]
+  },
+  "phone": "044 0000 1042",
+  "address": "Clinic, Velachery, Chennai (sample address)",
+  "desc": "After-work doctor visits for working families."
+ },
+ {
+  "id": 7,
+  "name": "Perambur Physiotherapy & Rehabilitation Centre",
+  "cat": "health",
+  "type": "Rehabilitation",
+  "area": "Perambur",
+  "dist": 3.1,
+  "hours": "Mon–Sat 8:00 AM – 5:00 PM",
+  "cost": "Free (govt scheme)",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "sign",
+   "female"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Any photo ID",
+   "Past prescriptions or reports (if any)"
+  ],
+  "elig": [
+   "Do you live in Chennai?",
+   "Do you need to see a doctor?"
+  ],
+  "bus": {
+   "stop": "Perambur Railway Station",
+   "routes": [
+    "37",
+    "53E"
+   ]
+  },
+  "phone": "044 0000 1049",
+  "address": "Rehabilitation, Perambur, Chennai (sample address)",
+  "desc": "Physiotherapy, mobility aids and counselling for persons with disabilities."
+ },
+ {
+  "id": 8,
+  "name": "T. Nagar Government Girls Higher Secondary School",
+  "cat": "education",
+  "type": "School",
+  "area": "T. Nagar",
+  "dist": 0.7,
+  "hours": "Mon–Fri 9:00 AM – 4:00 PM",
+  "cost": "Free",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "female"
+  ],
+  "docs": [
+   "Birth certificate",
+   "Aadhaar card (child and parent)",
+   "Transfer certificate from previous school",
+   "Address proof"
+  ],
+  "elig": [
+   "Is the child between 5 and 14 years old?",
+   "Do you have address proof for this ward?"
+  ],
+  "bus": {
+   "stop": "Usman Road",
+   "routes": [
+    "11G",
+    "15B",
+    "M17"
+   ]
+  },
+  "phone": "044 0000 1056",
+  "address": "School, T. Nagar, Chennai (sample address)",
+  "desc": "Free education, uniforms, books and midday meals up to Class 12."
+ },
+ {
+  "id": 9,
+  "name": "Perambur Corporation Primary School",
+  "cat": "education",
+  "type": "School",
+  "area": "Perambur",
+  "dist": 1.1,
+  "hours": "Mon–Fri 9:00 AM – 4:00 PM",
+  "cost": "Free",
+  "acc": [
+   "stepfree",
+   "female"
+  ],
+  "docs": [
+   "Birth certificate",
+   "Aadhaar card (child and parent)",
+   "Transfer certificate from previous school",
+   "Address proof"
+  ],
+  "elig": [
+   "Is the child between 5 and 14 years old?",
+   "Do you have address proof for this ward?"
+  ],
+  "bus": {
+   "stop": "Perambur Market",
+   "routes": [
+    "37",
+    "59"
+   ]
+  },
+  "phone": "044 0000 1063",
+  "address": "School, Perambur, Chennai (sample address)",
+  "desc": "Primary classes in Tamil medium with free textbooks."
+ },
+ {
+  "id": 10,
+  "name": "Adyar Scholarship Support Centre",
+  "cat": "education",
+  "type": "Scholarship help",
+  "area": "Adyar",
+  "dist": 1.4,
+  "hours": "Mon–Fri 10:00 AM – 5:00 PM",
+  "cost": "Free",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "sign",
+   "female"
+  ],
+  "docs": [
+   "Community certificate",
+   "Income certificate",
+   "Latest marksheet",
+   "Aadhaar-linked bank passbook",
+   "Aadhaar card"
+  ],
+  "elig": [
+   "Is the student enrolled in a school or college?",
+   "Is yearly family income under ₹2.5 lakh?"
+  ],
+  "bus": {
+   "stop": "Adyar Depot",
+   "routes": [
+    "5E",
+    "23C"
+   ]
+  },
+  "phone": "044 0000 1070",
+  "address": "Scholarship help, Adyar, Chennai (sample address)",
+  "desc": "Help to find and apply for school and college scholarships."
+ },
+ {
+  "id": 11,
+  "name": "Velachery Adult Learning Centre",
+  "cat": "education",
+  "type": "Adult literacy",
+  "area": "Velachery",
+  "dist": 2.0,
+  "hours": "Mon–Sat 4:00 PM – 9:00 PM",
+  "cost": "Free",
+  "acc": [
+   "stepfree",
+   "female",
+   "evening"
+  ],
+  "docs": [
+   "Birth certificate",
+   "Aadhaar card (child and parent)",
+   "Transfer certificate from previous school",
+   "Address proof"
+  ],
+  "elig": [
+   "Is the child between 5 and 14 years old?",
+   "Do you have address proof for this ward?"
+  ],
+  "bus": {
+   "stop": "Velachery Main Road",
+   "routes": [
+    "19B",
+    "51"
+   ]
+  },
+  "phone": "044 0000 1077",
+  "address": "Adult literacy, Velachery, Chennai (sample address)",
+  "desc": "Evening reading, writing and basic maths classes for adults."
+ },
+ {
+  "id": 12,
+  "name": "T. Nagar Inclusive Education Resource Centre",
+  "cat": "education",
+  "type": "Special education",
+  "area": "T. Nagar",
+  "dist": 1.8,
+  "hours": "Mon–Fri 10:00 AM – 5:00 PM",
+  "cost": "Free",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "sign",
+   "female"
+  ],
+  "docs": [
+   "Birth certificate",
+   "Aadhaar card (child and parent)",
+   "Transfer certificate from previous school",
+   "Address proof"
+  ],
+  "elig": [
+   "Is the child between 5 and 14 years old?",
+   "Do you have address proof for this ward?"
+  ],
+  "bus": {
+   "stop": "Pondy Bazaar",
+   "routes": [
+    "15B",
+    "27B"
+   ]
+  },
+  "phone": "044 0000 1084",
+  "address": "Special education, T. Nagar, Chennai (sample address)",
+  "desc": "Assessments, sign-language classes and learning aids for children with disabilities."
+ },
+ {
+  "id": 13,
+  "name": "Adyar Fair Price Shop No. 14",
+  "cat": "civic",
+  "type": "Ration shop",
+  "area": "Adyar",
+  "dist": 0.4,
+  "hours": "Mon–Sat 8:30 AM – 12:30 PM",
+  "cost": "Subsidised",
+  "acc": [
+   "stepfree",
+   "female"
+  ],
+  "docs": [
+   "Family (ration) card",
+   "Aadhaar card",
+   "Mobile number linked to the card"
+  ],
+  "elig": [
+   "Do you have a family card?",
+   "Is your address in this shop's area?"
+  ],
+  "bus": {
+   "stop": "Indira Nagar",
+   "routes": [
+    "5E",
+    "B18"
+   ]
+  },
+  "phone": "044 0000 1091",
+  "address": "Ration shop, Adyar, Chennai (sample address)",
+  "desc": "Monthly rice, wheat, sugar and oil for family card holders."
+ },
+ {
+  "id": 14,
+  "name": "T. Nagar Zonal Office, Greater Chennai Corporation",
+  "cat": "civic",
+  "type": "Corporation office",
+  "area": "T. Nagar",
+  "dist": 2.2,
+  "hours": "Mon–Fri 10:00 AM – 5:45 PM",
+  "cost": "Free",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "sign"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Address proof",
+   "Application form (given at the counter)"
+  ],
+  "elig": [
+   "Are you a Chennai resident?",
+   "Do you have proof of address?"
+  ],
+  "bus": {
+   "stop": "T. Nagar Bus Terminus",
+   "routes": [
+    "11G",
+    "27B",
+    "M17"
+   ]
+  },
+  "phone": "044 0000 1098",
+  "address": "Corporation office, T. Nagar, Chennai (sample address)",
+  "desc": "Property tax, trade licences, birth and death records, complaints."
+ },
+ {
+  "id": 15,
+  "name": "Velachery Fair Price Shop No. 22",
+  "cat": "civic",
+  "type": "Ration shop",
+  "area": "Velachery",
+  "dist": 0.6,
+  "hours": "Mon–Sat 8:30 AM – 12:30 PM",
+  "cost": "Subsidised",
+  "acc": [
+   "stepfree",
+   "female"
+  ],
+  "docs": [
+   "Family (ration) card",
+   "Aadhaar card",
+   "Mobile number linked to the card"
+  ],
+  "elig": [
+   "Do you have a family card?",
+   "Is your address in this shop's area?"
+  ],
+  "bus": {
+   "stop": "Velachery Check Post",
+   "routes": [
+    "19B",
+    "51"
+   ]
+  },
+  "phone": "044 0000 1105",
+  "address": "Ration shop, Velachery, Chennai (sample address)",
+  "desc": "Monthly essentials for family card holders."
+ },
+ {
+  "id": 16,
+  "name": "Perambur e-Sevai Centre",
+  "cat": "civic",
+  "type": "Citizen service centre",
+  "area": "Perambur",
+  "dist": 1.7,
+  "hours": "Mon–Sat 9:30 AM – 5:30 PM",
+  "cost": "₹10–₹60 per service",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "female"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Address proof",
+   "Application form (given at the counter)"
+  ],
+  "elig": [
+   "Are you a Chennai resident?",
+   "Do you have proof of address?"
+  ],
+  "bus": {
+   "stop": "Perambur Barracks Road",
+   "routes": [
+    "37",
+    "53E"
+   ]
+  },
+  "phone": "044 0000 1112",
+  "address": "Citizen service centre, Perambur, Chennai (sample address)",
+  "desc": "Community, income and residence certificates; Aadhaar updates."
+ },
+ {
+  "id": 17,
+  "name": "Adyar Birth & Death Certificate Counter",
+  "cat": "civic",
+  "type": "Certificate counter",
+  "area": "Adyar",
+  "dist": 1.3,
+  "hours": "Mon–Fri 10:00 AM – 4:00 PM",
+  "cost": "₹20 per copy",
+  "acc": [
+   "wheel",
+   "stepfree"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Address proof",
+   "Application form (given at the counter)"
+  ],
+  "elig": [
+   "Are you a Chennai resident?",
+   "Do you have proof of address?"
+  ],
+  "bus": {
+   "stop": "Adyar Signal",
+   "routes": [
+    "5E",
+    "23C"
+   ]
+  },
+  "phone": "044 0000 1119",
+  "address": "Certificate counter, Adyar, Chennai (sample address)",
+  "desc": "Copies of birth and death certificates."
+ },
+ {
+  "id": 18,
+  "name": "Velachery Ward Office Grievance Desk",
+  "cat": "civic",
+  "type": "Ward office",
+  "area": "Velachery",
+  "dist": 1.0,
+  "hours": "Mon–Fri 10:00 AM – 5:00 PM",
+  "cost": "Free",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "sign",
+   "female"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Address proof",
+   "Application form (given at the counter)"
+  ],
+  "elig": [
+   "Are you a Chennai resident?",
+   "Do you have proof of address?"
+  ],
+  "bus": {
+   "stop": "Velachery Bypass Road",
+   "routes": [
+    "19B",
+    "M51"
+   ]
+  },
+  "phone": "044 0000 1126",
+  "address": "Ward office, Velachery, Chennai (sample address)",
+  "desc": "Report water, drainage, streetlight and garbage problems."
+ },
+ {
+  "id": 19,
+  "name": "Perambur Skill Training Centre",
+  "cat": "jobs",
+  "type": "Skill training",
+  "area": "Perambur",
+  "dist": 2.7,
+  "hours": "Mon–Sat 9:00 AM – 4:00 PM",
+  "cost": "Free for eligible youth",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "female"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Education certificate",
+   "2 passport photos",
+   "Bank passbook"
+  ],
+  "elig": [
+   "Are you 18 years or older?",
+   "Have you completed Class 8 or above?"
+  ],
+  "bus": {
+   "stop": "Perambur Railway Station",
+   "routes": [
+    "37",
+    "59"
+   ]
+  },
+  "phone": "044 0000 1133",
+  "address": "Skill training, Perambur, Chennai (sample address)",
+  "desc": "Electrician, welding, plumbing and mobile repair courses."
+ },
+ {
+  "id": 20,
+  "name": "T. Nagar Employment Support Desk",
+  "cat": "jobs",
+  "type": "Job registration",
+  "area": "T. Nagar",
+  "dist": 1.5,
+  "hours": "Mon–Fri 10:00 AM – 5:00 PM",
+  "cost": "Free",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "sign",
+   "female"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Resume or education certificates",
+   "Passport photo",
+   "Active mobile number"
+  ],
+  "elig": [
+   "Are you 18 or older and looking for work?",
+   "Do you have a mobile number?"
+  ],
+  "bus": {
+   "stop": "Panagal Park",
+   "routes": [
+    "11G",
+    "15B"
+   ]
+  },
+  "phone": "044 0000 1140",
+  "address": "Job registration, T. Nagar, Chennai (sample address)",
+  "desc": "Job registration, career guidance and openings in nearby firms."
+ },
+ {
+  "id": 21,
+  "name": "Velachery Digital Skills Hub",
+  "cat": "jobs",
+  "type": "Computer training",
+  "area": "Velachery",
+  "dist": 1.8,
+  "hours": "Mon–Sat 4:00 PM – 9:00 PM",
+  "cost": "₹200 per month",
+  "acc": [
+   "stepfree",
+   "female",
+   "evening"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Education certificate",
+   "2 passport photos",
+   "Bank passbook"
+  ],
+  "elig": [
+   "Are you 18 years or older?",
+   "Have you completed Class 8 or above?"
+  ],
+  "bus": {
+   "stop": "Velachery Main Road",
+   "routes": [
+    "19B",
+    "51"
+   ]
+  },
+  "phone": "044 0000 1147",
+  "address": "Computer training, Velachery, Chennai (sample address)",
+  "desc": "Evening computer, typing and spoken-English courses."
+ },
+ {
+  "id": 22,
+  "name": "Adyar Women's Livelihood & Tailoring Centre",
+  "cat": "jobs",
+  "type": "Livelihood centre",
+  "area": "Adyar",
+  "dist": 2.1,
+  "hours": "Mon–Sat 9:30 AM – 4:30 PM",
+  "cost": "Free",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "female"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Education certificate",
+   "2 passport photos",
+   "Bank passbook"
+  ],
+  "elig": [
+   "Are you 18 years or older?",
+   "Have you completed Class 8 or above?"
+  ],
+  "bus": {
+   "stop": "Indira Nagar",
+   "routes": [
+    "5E",
+    "B18"
+   ]
+  },
+  "phone": "044 0000 1154",
+  "address": "Livelihood centre, Adyar, Chennai (sample address)",
+  "desc": "Tailoring, home-business training and self-help-group loans."
+ },
+ {
+  "id": 23,
+  "name": "Perambur Job Fair & Placement Support",
+  "cat": "jobs",
+  "type": "Placement support",
+  "area": "Perambur",
+  "dist": 1.9,
+  "hours": "Every Saturday 10:00 AM – 3:00 PM",
+  "cost": "Free",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "sign"
+  ],
+  "docs": [
+   "Aadhaar card",
+   "Resume or education certificates",
+   "Passport photo",
+   "Active mobile number"
+  ],
+  "elig": [
+   "Are you 18 or older and looking for work?",
+   "Do you have a mobile number?"
+  ],
+  "bus": {
+   "stop": "Perambur Market",
+   "routes": [
+    "37",
+    "53E"
+   ]
+  },
+  "phone": "044 0000 1161",
+  "address": "Placement support, Perambur, Chennai (sample address)",
+  "desc": "Walk-in hiring events and interview preparation."
+ },
+ {
+  "id": 24,
+  "name": "Adyar Bus Depot Accessible Travel Desk",
+  "cat": "transport",
+  "type": "Transport help desk",
+  "area": "Adyar",
+  "dist": 0.5,
+  "hours": "Daily 6:00 AM – 9:00 PM",
+  "cost": "Free",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "sign",
+   "female",
+   "evening"
+  ],
+  "docs": [
+   "Disability ID / UDID card (for concession)",
+   "Aadhaar card",
+   "Passport photo"
+  ],
+  "elig": [
+   "Do you need a travel concession pass?",
+   "Do you have a disability certificate?"
+  ],
+  "bus": {
+   "stop": "Adyar Depot",
+   "routes": [
+    "5E",
+    "23C",
+    "M19B"
+   ]
+  },
+  "phone": "044 0000 1168",
+  "address": "Transport help desk, Adyar, Chennai (sample address)",
+  "desc": "Concession passes and help boarding low-floor buses."
+ },
+ {
+  "id": 25,
+  "name": "T. Nagar Bus Terminus Help Desk",
+  "cat": "transport",
+  "type": "Transport help desk",
+  "area": "T. Nagar",
+  "dist": 1.0,
+  "hours": "Daily 6:00 AM – 9:00 PM",
+  "cost": "Free",
+  "acc": [
+   "wheel",
+   "stepfree",
+   "sign",
+   "female",
+   "evening"
+  ],
+  "docs": [
+   "Disability ID / UDID card (for concession)",
+   "Aadhaar card",
+   "Passport photo"
+  ],
+  "elig": [
+   "Do you need a travel concession pass?",
+   "Do you have a disability certificate?"
+  ],
+  "bus": {
+   "stop": "T. Nagar Bus Terminus",
+   "routes": [
+    "11G",
+    "27B",
+    "M17"
+   ]
+  },
+  "phone": "044 0000 1175",
+  "address": "Transport help desk, T. Nagar, Chennai (sample address)",
+  "desc": "Route information, concession passes and wheelchair assistance."
+ },
+ {
+  "id": 26,
+  "name": "Velachery MRTS & Bus Interchange",
+  "cat": "transport",
+  "type": "Bus & rail interchange",
+  "area": "Velachery",
+  "dist": 1.3,
+  "hours": "Daily 5:00 AM – 11:00 PM",
+  "cost": "Free entry",
+  "acc": [
+   "wheel",
+   "stepfree"
+  ],
+  "docs": [
+   "Disability ID / UDID card (for concession)",
+   "Aadhaar card",
+   "Passport photo"
+  ],
+  "elig": [
+   "Do you need a travel concession pass?",
+   "Do you have a disability certificate?"
+  ],
+  "bus": {
+   "stop": "Velachery Bus Stand",
+   "routes": [
+    "19B",
+    "51",
+    "M51"
+   ]
+  },
+  "phone": "044 0000 1182",
+  "address": "Bus & rail interchange, Velachery, Chennai (sample address)",
+  "desc": "Train and bus connections; lift and ramp access."
+ },
+ {
+  "id": 27,
+  "name": "Perambur Barracks Road Bus Stop",
+  "cat": "transport",
+  "type": "Bus stop",
+  "area": "Perambur",
+  "dist": 0.3,
+  "hours": "Daily 5:00 AM – 11:00 PM",
+  "cost": "Bus fare applies",
+  "acc": [
+   "stepfree"
+  ],
+  "docs": [
+   "Disability ID / UDID card (for concession)",
+   "Aadhaar card",
+   "Passport photo"
+  ],
+  "elig": [
+   "Do you need a travel concession pass?",
+   "Do you have a disability certificate?"
+  ],
+  "bus": {
+   "stop": "Perambur Barracks Road",
+   "routes": [
+    "37",
+    "59",
+    "53E"
+   ]
+  },
+  "phone": "044 0000 1189",
+  "address": "Bus stop, Perambur, Chennai (sample address)",
+  "desc": "Main stop for Perambur hospital and market; shelter and seating."
+ }
+]
