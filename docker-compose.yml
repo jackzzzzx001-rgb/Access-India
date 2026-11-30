@@ -1,7 +1,9 @@
+name: access-india
 services:
   web:
     build: .
-    container_name: access-chennai
+    image: access-india
+    container_name: access-india
     ports:
       - "3000:3000"
     restart: unless-stopped
