@@ -8,7 +8,7 @@ const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || [] } 
 const TYPES = [['closed', 'r_closed'], ['timing', 'r_timing'], ['wheel', 'r_wheel'], ['contact', 'r_contact']]
 
 export default function Report() {
-  const { t, services, sel } = useApp()
+  const { t, services, sel, announce, region } = useApp()
   const [sid, setSid] = useState(sel ? String(sel) : '')
   const [type, setType] = useState('closed')
   const [note, setNote] = useState('')
@@ -21,7 +21,7 @@ export default function Report() {
     if (!sid) return
     const s = services.find((x) => x.id === Number(sid))
     persist([{ id: Date.now(), service: s.name, type, note, at: new Date().toISOString() }, ...list])
-    setNote(''); setOk(true); setTimeout(() => setOk(false), 3500)
+    setNote(''); setOk(true); announce(t('saved')); setTimeout(() => setOk(false), 3500)
   }
 
   return (
@@ -34,7 +34,7 @@ export default function Report() {
           <span className="mb-1.5 block font-semibold">{t('service')}</span>
           <select required className="input" value={sid} onChange={(e) => setSid(e.target.value)}>
             <option value="">{t('select_service')}</option>
-            {services.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+            {services.filter((s) => s.state === region || String(s.id) === sid).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
         </label>
         <fieldset>

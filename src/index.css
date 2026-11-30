@@ -7,7 +7,7 @@
   body {
     @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
     font-family: Inter, 'Noto Sans Tamil', 'Segoe UI', system-ui, sans-serif;
-    font-size: 17px; line-height: 1.6;
+    font-size: 1.0625rem; line-height: 1.6;
   }
   :focus-visible { @apply outline-none ring-4 ring-orange-400/70; }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -22,3 +22,11 @@
   .input { @apply w-full rounded-2xl border border-slate-300 bg-white px-4 py-3.5 text-base text-slate-900 placeholder:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100; }
   .h2 { @apply text-2xl font-bold tracking-tight text-navy dark:text-white sm:text-3xl; }
 }
+
+/* High-contrast mode */
+html.hc body { background: #fff; color: #000; }
+html.hc.dark body { background: #000; color: #fff; }
+html.hc .card { border: 2px solid #000; box-shadow: none; }
+html.hc.dark .card { border-color: #fff; }
+html.hc [class*="text-slate-6"], html.hc [class*="text-slate-5"], html.hc [class*="text-slate-7"] { color: #000 !important; }
+html.hc.dark [class*="text-slate-6"], html.hc.dark [class*="text-slate-5"], html.hc.dark [class*="text-slate-7"], html.hc.dark [class*="dark:text-slate-4"], html.hc.dark [class*="dark:text-slate-3"] { color: #fff !important; }

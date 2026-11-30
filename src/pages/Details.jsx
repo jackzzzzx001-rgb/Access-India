@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Clock, IndianRupee, MapPin, FileText, Phone, Bus, ShieldAlert, Check, X, Plus, ClipboardList } from 'lucide-react'
+import { ArrowLeft, Clock, IndianRupee, MapPin, FileText, Phone, Bus, ShieldAlert, Check, X, Plus, ClipboardList, Volume2 } from 'lucide-react'
 import { useApp } from '../store.jsx'
 import { CATS, Badge } from '../components/Common.jsx'
+import { describe } from '../voice.js'
 
 const Sec = ({ icon: Icon, title, children }) => (
   <section className="card p-6">
@@ -12,7 +13,7 @@ const Sec = ({ icon: Icon, title, children }) => (
 )
 
 export default function Details() {
-  const { t, sel, go, services, plan, addPlan, removePlan } = useApp()
+  const { t, announce, sel, go, services, plan, addPlan, removePlan } = useApp()
   const [ans, setAns] = useState({})
   useEffect(() => setAns({}), [sel])
   const s = services.find((x) => x.id === sel)
@@ -47,6 +48,7 @@ export default function Details() {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="card p-6">
           <p className="text-lg">{s.desc}</p>
           <div className="mt-4 flex flex-wrap gap-3">
+            <button onClick={() => announce(describe(s, t), true)} className="btn-ghost"><Volume2 size={18} />{t('listen')}</button>
             <button onClick={() => addPlan(s.id)} disabled={inPlan} className="btn-primary flex-1 sm:flex-none">
               {inPlan ? <Check size={20} /> : <Plus size={20} />}{inPlan ? t('added') : t('add')}
             </button>

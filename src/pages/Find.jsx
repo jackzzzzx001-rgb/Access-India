@@ -2,17 +2,19 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Search, SearchX } from 'lucide-react'
 import { useApp } from '../store.jsx'
 import { CATS, ACC, ServiceCard } from '../components/Common.jsx'
+import VoiceButton from '../components/VoiceButton.jsx'
+import { REGIONS } from '../data/regions.js'
 
-const AREAS = ['Adyar', 'T. Nagar', 'Velachery', 'Perambur']
 
 export default function Find() {
-  const { t, fq, setFq, services } = useApp()
+  const { t, fq, setFq, services, region, setRegion } = useApp()
+  const areas = [...new Set(services.filter((s) => s.state === region).map((s) => s.area))].sort()
   const { q, cat, area, acc } = fq
   const set = (p) => setFq({ ...fq, ...p })
   const toggleAcc = (k) => set({ acc: acc.includes(k) ? acc.filter((x) => x !== k) : [...acc, k] })
   const ql = q.trim().toLowerCase()
   const list = services
-    .filter((s) => (cat === 'all' || s.cat === cat) && (area === 'all' || s.area === area) && acc.every((a) => s.acc.includes(a)))
+    .filter((s) => s.state === region && (cat === 'all' || s.cat === cat) && (area === 'all' || s.area === area) && acc.every((a) => s.acc.includes(a)))
     .filter((s) => !ql || `${s.name} ${s.type} ${s.area} ${s.desc}`.toLowerCase().includes(ql))
     .sort((a, b) => a.dist - b.dist)
   const dirty = q || cat !== 'all' || area !== 'all' || acc.length
@@ -20,6 +22,13 @@ export default function Find() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <h1 className="h2">{t('find_title')}</h1>
+      <div className="card mt-4 p-4"><VoiceButton /></div>
+      <label className="mt-4 block">
+        <span className="mb-1.5 block text-sm font-semibold">{t('region_label')}</span>
+        <select className="input" value={region} onChange={(e) => setRegion(e.target.value)}>
+          {REGIONS.map((r) => <option key={r.code} value={r.code}>{r.state} ({r.city})</option>)}
+        </select>
+      </label>
       <label className="mt-5 flex items-center gap-3 rounded-2xl border border-slate-300 bg-white px-4 shadow-soft focus-within:ring-4 focus-within:ring-orange-400/60 dark:border-slate-700 dark:bg-slate-900">
         <Search size={22} className="text-slate-500" />
         <input value={q} onChange={(e) => set({ q: e.target.value })} placeholder={t('search_ph')} aria-label={t('search_btn')}
@@ -35,7 +44,7 @@ export default function Find() {
         <div>
           <p className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-300">{t('area')}</p>
           <div className="flex flex-wrap gap-2">
-            {['all', ...AREAS].map((a) => (
+            {['all', ...areas].map((a) => (
               <button key={a} onClick={() => set({ area: a })} aria-pressed={area === a} className={`chip ${area === a ? 'chip-on' : ''}`}>{a === 'all' ? t('all_areas') : a}</button>
             ))}
           </div>

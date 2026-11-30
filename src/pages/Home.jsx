@@ -3,11 +3,13 @@ import { motion } from 'framer-motion'
 import { Search, ShieldCheck, Languages, Accessibility, ListChecks, MapPinned, FileCheck2 } from 'lucide-react'
 import { useApp } from '../store.jsx'
 import { CATS, CatIcon, ServiceCard, AIBox } from '../components/Common.jsx'
+import VoiceButton from '../components/VoiceButton.jsx'
+import IndiaMap from '../components/IndiaMap.jsx'
 
 export default function Home() {
-  const { t, search, services } = useApp()
+  const { t, search, services, region } = useApp()
   const [q, setQ] = useState('')
-  const featured = [1, 10, 19].map((id) => services.find((s) => s.id === id))
+  const featured = ['health', 'education', 'jobs'].map((c) => services.find((s) => s.state === region && s.cat === c)).filter(Boolean)
   const steps = [[Search, 's1t', 's1d'], [FileCheck2, 's2t', 's2d'], [ListChecks, 's3t', 's3d']]
 
   return (
@@ -23,9 +25,11 @@ export default function Home() {
             className="mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight sm:text-6xl">{t('hero_title')}</motion.h1>
           <motion.p initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16 }}
             className="mt-5 max-w-2xl text-lg text-blue-100 sm:text-xl">{t('hero_sub')}</motion.p>
+          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mt-8"><VoiceButton big /></motion.div>
+          <p className="mt-6 text-sm font-semibold text-blue-100">{t('voice_or')}</p>
           <motion.form initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.24 }}
             onSubmit={(e) => { e.preventDefault(); search({ q, cat: 'all', area: 'all', acc: [] }) }}
-            className="mt-8 flex max-w-2xl flex-col gap-2 rounded-3xl bg-white p-2 shadow-lift sm:flex-row">
+            className="mt-2 flex max-w-2xl flex-col gap-2 rounded-3xl bg-white p-2 shadow-lift sm:flex-row">
             <label className="flex flex-1 items-center gap-3 px-4">
               <Search className="shrink-0 text-slate-500" size={22} />
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('search_ph')} aria-label={t('search_btn')}
@@ -50,6 +54,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <IndiaMap />
 
       <section className="mx-auto mt-16 max-w-6xl px-4">
         <h2 className="h2">{t('how_title')}</h2>
