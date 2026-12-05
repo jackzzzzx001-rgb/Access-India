@@ -4,6 +4,7 @@ import { ArrowLeft, Clock, IndianRupee, MapPin, FileText, Phone, Bus, ShieldAler
 import { useApp } from '../store.jsx'
 import { CATS, Badge } from '../components/Common.jsx'
 import { describe } from '../voice.js'
+import { ExplainBox } from '../components/Ai.jsx'
 
 const Sec = ({ icon: Icon, title, children }) => (
   <section className="card p-6">
@@ -58,6 +59,8 @@ export default function Details() {
             </>}
           </div>
         </motion.div>
+
+        <ExplainBox s={s} />
 
         <Sec icon={FileText} title={t('docs')}>
           <ul className="space-y-2">{s.docs.map((d) => <li key={d} className="flex items-start gap-2"><Check size={20} className="mt-1 shrink-0 text-teal-700 dark:text-teal-400" />{d}</li>)}</ul>

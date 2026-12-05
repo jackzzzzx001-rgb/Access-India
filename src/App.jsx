@@ -23,7 +23,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-30 border-b border-slate-200/70 bg-white/85 backdrop-blur dark:border-slate-800 dark:bg-slate-950/85">
+      <header className="glass-bar sticky top-0 z-30 border-b">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <button onClick={() => go('home')} className="flex items-center gap-2.5" aria-label={t('brand')}>
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-navy text-teal-300"><MapPin size={22} /></span>
@@ -78,7 +78,7 @@ export default function App() {
       )}
       {!['home', 'find'].includes(page) && <VoiceFab />}
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur dark:border-slate-800 dark:bg-slate-950/95 md:hidden" aria-label="Main">
+      <nav className="glass-bar fixed inset-x-0 bottom-0 z-40 border-t pb-[env(safe-area-inset-bottom)] md:hidden" aria-label="Main">
         <div className="grid grid-cols-5">
           {TABS.map(([id, Icon, label]) => (
             <button key={id} onClick={() => go(id)} aria-current={active === id ? 'page' : undefined}

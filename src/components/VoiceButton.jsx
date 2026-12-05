@@ -57,9 +57,9 @@ export default function VoiceButton({ big = false }) {
   const v = useVoice()
 
   if (!v.supported) {
-    return <p role="status" className={`rounded-2xl p-4 text-sm ${big ? 'bg-white/15 text-white' : 'bg-amber-50 text-amber-950 dark:bg-amber-500/10 dark:text-amber-100'}`}>{t('voice_unsupported')}</p>
+    return <p role="status" className={`rounded-2xl p-4 text-sm bg-amber-50 text-amber-950 dark:bg-amber-500/10 dark:text-amber-100`}>{t('voice_unsupported')}</p>
   }
-  const txt = big ? 'text-white' : 'text-slate-800 dark:text-slate-100'
+  const txt = 'text-slate-900 dark:text-slate-100'
   const Icon = v.listening ? Square : Mic
   return (
     <div className={`flex ${big ? 'flex-col items-start gap-4 sm:flex-row sm:items-center' : 'items-center gap-4'}`}>
@@ -72,8 +72,8 @@ export default function VoiceButton({ big = false }) {
       </div>
       <div className={txt} aria-live="polite">
         <p className={`font-bold ${big ? 'text-xl' : 'text-base'}`}>{v.listening ? t('voice_listening') : t('voice_tap')}</p>
-        {v.heard ? <p className="mt-1">{t('voice_heard')}: <b>“{v.heard}”</b></p> : <p className={`mt-1 text-sm ${big ? 'text-blue-100' : 'text-slate-600 dark:text-slate-400'}`}>{t('voice_hint')}</p>}
-        {v.err && <p className="mt-1 text-sm font-semibold text-orange-200">{v.err}</p>}
+        {v.heard ? <p className="mt-1">{t('voice_heard')}: <b>“{v.heard}”</b></p> : <p className={`mt-1 text-sm text-slate-700 dark:text-slate-300`}>{t('voice_hint')}</p>}
+        {v.err && <p className="mt-1 text-sm font-semibold text-accent dark:text-orange-300">{v.err}</p>}
       </div>
     </div>
   )

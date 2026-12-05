@@ -50,7 +50,7 @@ Many people in India do not know where to get a free clinic, a scholarship, a ra
 | 🚩 | **Report an Issue** | Report closed places, wrong timings, no wheelchair access or wrong contacts. Saved in your browser. |
 | 🆘 | **Support page** | One-tap emergency and helpline numbers, disability support information (UDID, travel concession) and easy-use settings. |
 | 🌙 | **Dark mode** | Comfortable reading in low light. |
-| 🤖 | **Optional AI assistant** | Shows "AI assistant unavailable: API key not set." when no key is present. The app never needs a key. |
+| 🤖 | **AI assistant (optional)** | Natural-language help and plain-language explanations. Without a key it shows "AI assistant unavailable: API key not set." and uses an on-device matcher. |
 
 ### 🎙️ Voice commands
 
@@ -76,7 +76,7 @@ Say these on any page, in any of the supported languages:
 ## 🧰 Tech stack
 
 - **React 18** + **Vite 5**
-- **Tailwind CSS 3** for styling
+- **Tailwind CSS 3** for styling, with a 3D glassmorphic design (frosted glass, extruded map tiles, pointer tilt)
 - **Framer Motion** for animation
 - **Lucide React** for icons
 - **Web Speech API** (built into Chrome and Edge) for voice input and spoken replies
@@ -111,15 +111,14 @@ npm run build      # production build in dist/
 
 > 🎤 For voice features use **Chrome or Edge** and allow microphone access. Microphone access works on `localhost` and on https sites.
 
-## ⚙️ Environment variables (optional)
+## 🤖 AI features (optional)
 
-The app starts without any. To try the optional demo assistant, copy `.env.example` to `.env`:
+- **Ask Access AI:** describe a need in your own words and get a short answer plus matching services.
+- **Explain in simple words:** on every service page, in the user's language.
+- The AI runs in a **server function** (`api/assist.js`) so the key is never in the browser. Set `ANTHROPIC_API_KEY` (and optionally `AI_MODEL`) in your Vercel project settings, then redeploy.
+- **No key? Nothing breaks.** The app shows "AI assistant unavailable: API key not set." and falls back to an on-device matcher. Docker and local runs work this way.
 
-```
-VITE_AI_API_KEY=your-api-key-here
-```
-
-In this prototype the assistant only matches your words against the local sample services and makes no network calls.
+See `.env.example`. Never commit a real key.
 
 ---
 
@@ -154,7 +153,6 @@ In this prototype the assistant only matches your words against the local sample
 - Service names and descriptions are in English only.
 - Distances, timings, phone numbers and bus routes are illustrative.
 
-<<<<<<< HEAD
 ## 📥 Using real data
 
 The app ships with sample data, and it can load **official open data** (for example the National Health Portal hospital directory on data.gov.in / AIKosh) with one command:
@@ -166,8 +164,6 @@ node scripts/import-data.mjs --file data-sources/hospitals.csv --cat health --ty
 
 Real listings show an **Official dataset** tag with the source, licence and data date, and replace the sample listings for that state and category. Full steps and dataset sources are in [`data-sources/README.md`](data-sources/README.md). Timings, cost and accessibility are usually missing from official datasets, so the app tells users to call before they go.
 
-=======
->>>>>>> d160e785abb526e23c4dc900bd5699f2a7c00f79
 ## 🛣️ Roadmap
 
 - Replace sample data with verified government and NGO data, city by city

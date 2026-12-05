@@ -29,7 +29,7 @@ const en = {
   report_title: 'Report an issue', report_sub: 'Help keep information correct. Reports are saved only on this device.',
   r_closed: 'Closed', r_timing: 'Wrong timing', r_wheel: 'Not wheelchair accessible', r_contact: 'Wrong contact details',
   service: 'Service', issue: 'What is wrong?', note: 'Details (optional)', submit: 'Save report', saved: 'Saved on this device. Thank you!', my_reports: 'Your saved reports', select_service: 'Choose a service',
-  ai_title: 'AI assistant (optional)', ai_unavail: 'AI assistant unavailable: API key not set.', ai_ph: 'Describe what you need…', ai_ask: 'Ask', ai_none: 'No match found. Try other words.',
+  ai_title: 'Ask Access AI', ai_unavail: 'AI assistant unavailable: API key not set.', ai_ph: 'Tell me what you need, in your own words…', ai_ask: 'Ask', ai_none: 'No match found. Try other words.',
   voice_tap: 'Tap and speak', voice_listening: 'Listening… tap to stop', voice_heard: 'I heard', voice_hint: 'Try saying: "wheelchair clinic in Adyar" or "scholarship help"',
   voice_unsupported: 'Voice input is not supported in this browser. Please use Chrome or Edge, or type below.', voice_denied: 'Microphone is blocked. Allow microphone access in the browser address bar.', voice_error: 'Could not hear you. Please try again.', listen: 'Listen', voice_or: 'or type',
   a11y_title: 'Accessibility settings', text_size: 'Text size', size_md: 'Normal', size_lg: 'Large', size_xl: 'Extra large', contrast: 'High contrast', voice_replies: 'Speak responses aloud', close: 'Close', lang_label: 'Language',
@@ -45,6 +45,7 @@ const en = {
   dis_report: 'If a place is not accessible, use Report an Issue so others know.',
   official_data: 'Official dataset', sample_tag: 'Sample data', source_label: 'Source', license_label: 'License', as_of: 'Data as of', ask_facility: 'Ask the facility',
   real_note: 'Official listing. Timings, cost and accessibility are not in the dataset, so call before you go.',
+  ai_local: 'Showing the best matches found on your device.', ai_thinking: 'Thinking…', explain_btn: 'Explain in simple words', explain_title: 'In simple words',
   footer: 'Made with care for India.', dist_note: 'Distances are sample values.',
 }
 const ta = {
@@ -94,6 +95,7 @@ const ta = {
   dis_report: 'இடம் அணுகக்கூடியதாக இல்லையெனில் சிக்கலைப் புகாரளியுங்கள்.',
   official_data: 'அதிகாரப்பூர்வ தரவு', sample_tag: 'மாதிரி தரவு', source_label: 'மூலம்', license_label: 'உரிமம்', as_of: 'தரவு தேதி', ask_facility: 'வசதியிடம் கேளுங்கள்',
   real_note: 'அதிகாரப்பூர்வ பட்டியல். நேரம், கட்டணம், அணுகல் வசதிகள் தரவில் இல்லை, செல்லும் முன் அழைக்கவும்.',
+  ai_local: 'உங்கள் சாதனத்தில் கிடைத்த சிறந்த பொருத்தங்கள்.', ai_thinking: 'யோசிக்கிறேன்…', explain_btn: 'எளிய சொற்களில் விளக்கு', explain_title: 'எளிய சொற்களில்',
   footer: 'இந்தியாவுக்காக அன்புடன் உருவாக்கப்பட்டது.', dist_note: 'தூரங்கள் மாதிரி மதிப்புகள்.',
 }
 

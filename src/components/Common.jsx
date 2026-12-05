@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import { HeartPulse, GraduationCap, Landmark, Briefcase, Bus, Accessibility, DoorOpen, Hand, UserRound, Sunset, MapPin, Clock, IndianRupee, Sparkles, Info, Plus, Check } from 'lucide-react'
 import { useApp } from '../store.jsx'
@@ -11,6 +11,21 @@ export const CATS = {
   transport: { icon: Bus, tone: 'bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-300', grad: 'from-sky-700 to-cyan-600' },
 }
 export const ACC = { wheel: Accessibility, stepfree: DoorOpen, sign: Hand, female: UserRound, evening: Sunset }
+
+// Pointer tilt for mouse users; disabled for touch and when the user prefers reduced motion.
+export function Tilt({ children, className = '', max = 5 }) {
+  const ref = useRef(null)
+  const ok = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches
+  const move = (e) => {
+    if (!ok() || !ref.current) return
+    const el = ref.current, r = el.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height
+    el.style.transform = `perspective(900px) rotateX(${(0.5 - y) * max * 2}deg) rotateY(${(x - 0.5) * max * 2}deg)`
+    el.style.setProperty('--mx', `${x * 100}%`); el.style.setProperty('--my', `${y * 100}%`)
+  }
+  const leave = () => { if (ref.current) ref.current.style.transform = '' }
+  return <div ref={ref} onPointerMove={move} onPointerLeave={leave} className={`tilt ${className}`}>{children}</div>
+}
 
 export function CatIcon({ cat, size = 24, box = 'h-12 w-12' }) {
   const C = CATS[cat]; const Icon = C.icon
@@ -30,8 +45,7 @@ export function ServiceCard({ s }) {
   const { t, go, plan, addPlan } = useApp()
   const inPlan = plan.includes(s.id)
   return (
-    <motion.article layout whileHover={{ y: -5 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-      className="card flex flex-col p-5 transition-shadow hover:shadow-lift">
+    <Tilt className="h-full rounded-3xl"><article className="card flex h-full flex-col p-5">
       <div className="flex items-start gap-3">
         <CatIcon cat={s.cat} />
         <div className="min-w-0">
@@ -51,37 +65,7 @@ export function ServiceCard({ s }) {
           {inPlan ? <Check size={20} /> : <Plus size={20} />}
         </button>
       </div>
-    </motion.article>
+    </article></Tilt>
   )
 }
 
-export function AIBox() {
-  const { t, services, go } = useApp()
-  const key = import.meta.env.VITE_AI_API_KEY
-  const [q, setQ] = useState('')
-  const [res, setRes] = useState(null)
-  const ask = (e) => {
-    e.preventDefault()
-    const w = q.toLowerCase().split(/\s+/).filter((x) => x.length > 2)
-    setRes(services.map((s) => ({ s, n: w.filter((x) => `${s.name} ${s.type} ${s.desc} ${s.cat}`.toLowerCase().includes(x)).length }))
-      .filter((x) => x.n).sort((a, b) => b.n - a.n).slice(0, 3).map((x) => x.s))
-  }
-  return (
-    <section className="card p-6">
-      <h2 className="flex items-center gap-2 text-xl font-bold text-navy dark:text-white"><Sparkles className="text-accent" size={22} />{t('ai_title')}</h2>
-      {!key ? (
-        <p role="status" className="mt-3 flex items-start gap-2 rounded-2xl bg-slate-100 p-4 text-slate-700 dark:bg-slate-800 dark:text-slate-300"><Info size={20} className="mt-0.5 shrink-0" />{t('ai_unavail')}</p>
-      ) : (
-        <form onSubmit={ask} className="mt-3">
-          <div className="flex gap-2">
-            <input className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('ai_ph')} aria-label={t('ai_ph')} />
-            <button className="btn-primary">{t('ai_ask')}</button>
-          </div>
-          {res && (res.length ? <ul className="mt-3 space-y-2">{res.map((s) => (
-            <li key={s.id}><button type="button" onClick={() => go('details', s.id)} className="w-full rounded-xl bg-slate-100 p-3 text-left font-semibold text-navy hover:bg-slate-200 dark:bg-slate-800 dark:text-white">{s.name}</button></li>
-          ))}</ul> : <p className="mt-3 text-slate-600 dark:text-slate-400">{t('ai_none')}</p>)}
-        </form>
-      )}
-    </section>
-  )
-}

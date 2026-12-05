@@ -5,28 +5,87 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body {
-    @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
-    font-family: Inter, 'Noto Sans Tamil', 'Segoe UI', system-ui, sans-serif;
+    @apply text-slate-900 antialiased dark:text-slate-100;
+    background: #E9EFF3;
+    font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Tamil', system-ui, sans-serif;
     font-size: 1.0625rem; line-height: 1.6;
   }
+  html.dark body { background: #060B16; }
+  /* Backdrop: three soft colour fields and a faint jaali (lattice) pattern, so the glass has something to refract */
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 0 56 28 28 56 0 28Z M28 12 44 28 28 44 12 28Z' fill='none' stroke='%230B2E6B' stroke-opacity='.07'/%3E%3C/svg%3E"),
+      radial-gradient(60rem 40rem at 6% -6%, rgba(15,118,110,.32), transparent 62%),
+      radial-gradient(52rem 38rem at 106% 8%, rgba(11,46,107,.28), transparent 62%),
+      radial-gradient(44rem 32rem at 58% 112%, rgba(194,65,12,.18), transparent 62%);
+  }
+  html.dark body::before {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 0 56 28 28 56 0 28Z M28 12 44 28 28 44 12 28Z' fill='none' stroke='%23ffffff' stroke-opacity='.05'/%3E%3C/svg%3E"),
+      radial-gradient(60rem 40rem at 6% -6%, rgba(20,184,166,.20), transparent 62%),
+      radial-gradient(52rem 38rem at 106% 8%, rgba(37,99,235,.24), transparent 62%),
+      radial-gradient(44rem 32rem at 58% 112%, rgba(234,88,12,.12), transparent 62%);
+  }
+  h1, h2, h3 { font-family: 'Bricolage Grotesque Variable', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif; letter-spacing: -0.02em; }
   :focus-visible { @apply outline-none ring-4 ring-orange-400/70; }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-}
-@layer components {
-  .card { @apply rounded-3xl border border-slate-200 bg-white shadow-soft dark:border-slate-800 dark:bg-slate-900; }
-  .btn { @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-5 py-3 text-base font-semibold transition active:scale-95; }
-  .btn-primary { @apply btn bg-accent text-white shadow-lg shadow-orange-900/20 hover:bg-accent-dark; }
-  .btn-ghost { @apply btn border border-slate-300 bg-white text-navy hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800; }
-  .chip { @apply inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-teal-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200; }
-  .chip-on { @apply border-teal-700 bg-teal-700 text-white hover:border-teal-700 dark:border-teal-500 dark:bg-teal-600; }
-  .input { @apply w-full rounded-2xl border border-slate-300 bg-white px-4 py-3.5 text-base text-slate-900 placeholder:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100; }
-  .h2 { @apply text-2xl font-bold tracking-tight text-navy dark:text-white sm:text-3xl; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 }
 
-/* High-contrast mode */
+@layer components {
+  /* Glass surfaces: translucent, blurred, with a lit top edge and a soft long shadow */
+  .card { @apply rounded-3xl border border-white/70 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/55;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 20px 44px -22px rgba(11,46,107,.45); }
+  html.dark .card { box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 20px 44px -22px rgba(0,0,0,.8); }
+  .glass-strong { @apply border border-white/80 bg-white/85 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/75;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 26px 60px -24px rgba(11,46,107,.55); }
+  html.dark .glass-strong { box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 26px 60px -24px rgba(0,0,0,.9); }
+  .glass-bar { @apply border-white/60 bg-white/70 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-950/60; }
+
+  .btn { @apply inline-flex min-h-[52px] items-center justify-center gap-2 rounded-2xl px-5 py-3 text-base font-semibold transition active:scale-95; }
+  .btn-primary { @apply btn bg-accent text-white hover:bg-accent-dark;
+    background-image: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0) 55%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 22px -8px rgba(154,52,18,.7); }
+  .btn-ghost { @apply btn border border-white/80 bg-white/60 text-navy backdrop-blur hover:bg-white/90 dark:border-white/15 dark:bg-slate-900/50 dark:text-slate-100 dark:hover:bg-slate-800/80; }
+  .chip { @apply inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/80 bg-white/60 px-4 py-2 text-sm font-medium text-slate-800 backdrop-blur transition hover:border-teal-700 hover:bg-white/90 dark:border-white/15 dark:bg-slate-900/50 dark:text-slate-200; }
+  .chip-on { @apply border-teal-700 bg-teal-700 text-white hover:border-teal-700 hover:bg-teal-700 dark:border-teal-500 dark:bg-teal-600; }
+  .input { @apply w-full rounded-2xl border border-white/80 bg-white/80 px-4 py-3.5 text-base text-slate-900 backdrop-blur placeholder:text-slate-500 dark:border-white/15 dark:bg-slate-900/60 dark:text-slate-100; }
+  .h2 { @apply text-2xl font-bold tracking-tight text-navy dark:text-white sm:text-3xl; }
+
+  /* Pointer tilt with a moving highlight (set by JS) */
+  .tilt { position: relative; transform-style: preserve-3d; transition: transform .15s ease-out; will-change: transform; }
+  .tilt::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .2s;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.5), transparent 62%); }
+  .tilt:hover::after { opacity: 1; }
+
+  /* Hero: floating glass slabs */
+  .stage { perspective: 1400px; }
+  .slab { transform-style: preserve-3d; animation: floaty 7s ease-in-out infinite; transform: rotateX(var(--rx)) rotateY(var(--ry)); }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0) rotateX(var(--rx)) rotateY(var(--ry)); }
+    50% { transform: translateY(-14px) rotateX(var(--rx)) rotateY(var(--ry)); }
+  }
+
+  /* India map: extruded glass tiles on a tilted plane */
+  .map-stage { perspective: 1100px; }
+  .map-plane { transform-style: preserve-3d; transform: rotateX(34deg) rotateZ(-6deg); transition: transform .4s; }
+  @media (max-width: 640px) { .map-plane { transform: rotateX(18deg) rotateZ(-3deg); } }
+  .tile3d { --ex: rgba(15,118,110,.6); transition: transform .18s, box-shadow .18s;
+    box-shadow: 1px 1px 0 var(--ex), 2px 2px 0 var(--ex), 3px 3px 0 var(--ex), 4px 5px 0 var(--ex), 9px 15px 18px rgba(8,30,60,.28); }
+  .tile3d:hover { transform: translateZ(14px) translateY(-3px); }
+  .tile3d[aria-pressed='true'] { --ex: #9A3412; transform: translateZ(28px) translateY(-6px); }
+}
+
+/* High-contrast mode: no blur, no transparency, flat map */
 html.hc body { background: #fff; color: #000; }
 html.hc.dark body { background: #000; color: #fff; }
+html.hc body::before { display: none; }
+html.hc .card, html.hc .glass-strong, html.hc .glass-bar, html.hc .chip, html.hc .input, html.hc .btn-ghost { backdrop-filter: none; background: #fff; }
+html.hc.dark .card, html.hc.dark .glass-strong, html.hc.dark .glass-bar, html.hc.dark .chip, html.hc.dark .input, html.hc.dark .btn-ghost { background: #000; }
+html.hc .chip-on { background: #0F766E; }
 html.hc .card { border: 2px solid #000; box-shadow: none; }
 html.hc.dark .card { border-color: #fff; }
+html.hc .map-plane { transform: none; }
+html.hc .slab { animation: none; }
 html.hc [class*="text-slate-6"], html.hc [class*="text-slate-5"], html.hc [class*="text-slate-7"] { color: #000 !important; }
 html.hc.dark [class*="text-slate-6"], html.hc.dark [class*="text-slate-5"], html.hc.dark [class*="text-slate-7"], html.hc.dark [class*="dark:text-slate-4"], html.hc.dark [class*="dark:text-slate-3"] { color: #fff !important; }
