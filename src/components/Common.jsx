@@ -36,11 +36,11 @@ export function ServiceCard({ s }) {
         <CatIcon cat={s.cat} />
         <div className="min-w-0">
           <h3 className="text-lg font-bold leading-snug text-navy dark:text-white">{s.name}</h3>
-          <p className="text-sm text-slate-600 dark:text-slate-400">{s.type}</p>
+          <p className="text-sm text-slate-600 dark:text-slate-400">{s.type} · <span className={`font-semibold ${s.real ? 'text-teal-800 dark:text-teal-300' : 'text-amber-800 dark:text-amber-300'}`}>{s.real ? t('official_data') : t('sample_tag')}</span></p>
         </div>
       </div>
       <ul className="mt-4 space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
-        <li className="flex items-center gap-2"><MapPin size={16} className="shrink-0 text-teal-700 dark:text-teal-400" />{s.area} · {s.dist} {t('km')}</li>
+        <li className="flex items-center gap-2"><MapPin size={16} className="shrink-0 text-teal-700 dark:text-teal-400" />{s.area}{s.dist != null ? ` · ${s.dist} ${t('km')}` : ''}</li>
         <li className="flex items-center gap-2"><Clock size={16} className="shrink-0 text-teal-700 dark:text-teal-400" />{s.hours}</li>
         <li className="flex items-center gap-2"><IndianRupee size={16} className="shrink-0 text-teal-700 dark:text-teal-400" />{s.cost}</li>
       </ul>

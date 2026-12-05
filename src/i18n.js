@@ -43,6 +43,8 @@ const en = {
   dis_app: 'In this app: use the microphone, large text, high contrast and spoken replies. Every answer also appears as a caption.',
   dis_sign: 'Sign language and wheelchair access: look for the badges on each service. Call ahead and bring a helper if you need one.',
   dis_report: 'If a place is not accessible, use Report an Issue so others know.',
+  official_data: 'Official dataset', sample_tag: 'Sample data', source_label: 'Source', license_label: 'License', as_of: 'Data as of', ask_facility: 'Ask the facility',
+  real_note: 'Official listing. Timings, cost and accessibility are not in the dataset, so call before you go.',
   footer: 'Made with care for India.', dist_note: 'Distances are sample values.',
 }
 const ta = {
@@ -90,6 +92,8 @@ const ta = {
   dis_app: 'இந்த செயலியில்: மைக்ரோஃபோன், பெரிய எழுத்து, அதிக வேறுபாடு, பேசும் பதில்களைப் பயன்படுத்துங்கள். ஒவ்வொரு பதிலும் எழுத்திலும் தெரியும்.',
   dis_sign: 'சைகை மொழி, சக்கர நாற்காலி வசதி: ஒவ்வொரு சேவையிலும் உள்ள குறிகளைப் பாருங்கள். செல்லும் முன் அழைத்து, தேவையானால் உதவியாளருடன் செல்லுங்கள்.',
   dis_report: 'இடம் அணுகக்கூடியதாக இல்லையெனில் சிக்கலைப் புகாரளியுங்கள்.',
+  official_data: 'அதிகாரப்பூர்வ தரவு', sample_tag: 'மாதிரி தரவு', source_label: 'மூலம்', license_label: 'உரிமம்', as_of: 'தரவு தேதி', ask_facility: 'வசதியிடம் கேளுங்கள்',
+  real_note: 'அதிகாரப்பூர்வ பட்டியல். நேரம், கட்டணம், அணுகல் வசதிகள் தரவில் இல்லை, செல்லும் முன் அழைக்கவும்.',
   footer: 'இந்தியாவுக்காக அன்புடன் உருவாக்கப்பட்டது.', dist_note: 'தூரங்கள் மாதிரி மதிப்புகள்.',
 }
 

@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { dict, LANGS } from './i18n'
 import { speak } from './voice.js'
-import services from './data/services.json'
+import { services } from './data/index.js'
 
 const Ctx = createContext(null)
 export const useApp = () => useContext(Ctx)

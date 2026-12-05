@@ -1,4 +1,4 @@
-import services from './data/services.json'
+import { services } from './data/index.js'
 import { speechLang } from './i18n'
 import { REGIONS } from './data/regions.js'
 
@@ -57,7 +57,7 @@ const CMD = {
 export const parseCommand = (text) => { const x = norm(text); return Object.keys(CMD).find((k) => has(x, CMD[k])) || null }
 
 export const describe = (s, t) =>
-  `${s.name}. ${t('hours')}: ${s.hours}. ${t('cost')}: ${s.cost}. ${t('docs')}: ${s.docs.join(', ')}. ${t('bus')}: ${s.bus.stop}, ${s.bus.routes.join(', ')}`
+  `${s.name}. ${t('hours')}: ${s.hours}. ${t('cost')}: ${s.cost}. ${t('docs')}: ${s.docs.join(', ')}. ${s.bus.stop ? `${t('bus')}: ${s.bus.stop}, ${s.bus.routes.join(', ')}` : ''}`
 
 const ALL_AREAS = [...new Set(services.map((s) => s.area))]
 const findRegion = (x) => {

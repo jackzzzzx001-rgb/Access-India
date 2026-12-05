@@ -16,7 +16,7 @@ export default function Find() {
   const list = services
     .filter((s) => s.state === region && (cat === 'all' || s.cat === cat) && (area === 'all' || s.area === area) && acc.every((a) => s.acc.includes(a)))
     .filter((s) => !ql || `${s.name} ${s.type} ${s.area} ${s.desc}`.toLowerCase().includes(ql))
-    .sort((a, b) => a.dist - b.dist)
+    .sort((a, b) => (a.dist ?? 999) - (b.dist ?? 999) || a.name.localeCompare(b.name))
   const dirty = q || cat !== 'all' || area !== 'all' || acc.length
 
   return (
@@ -43,11 +43,18 @@ export default function Find() {
         </div>
         <div>
           <p className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-300">{t('area')}</p>
+          {areas.length > 12 ? (
+            <select className="input" value={area} onChange={(e) => set({ area: e.target.value })} aria-label={t('area')}>
+              <option value="all">{t('all_areas')}</option>
+              {areas.map((a) => <option key={a} value={a}>{a}</option>)}
+            </select>
+          ) : (
           <div className="flex flex-wrap gap-2">
             {['all', ...areas].map((a) => (
               <button key={a} onClick={() => set({ area: a })} aria-pressed={area === a} className={`chip ${area === a ? 'chip-on' : ''}`}>{a === 'all' ? t('all_areas') : a}</button>
             ))}
           </div>
+          )}
         </div>
         <div>
           <p className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-300">{t('acc_filters')}</p>

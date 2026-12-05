@@ -6,7 +6,7 @@ import { CatIcon } from '../components/Common.jsx'
 export default function Plan() {
   const { t, plan, services, checks, toggle, removePlan, go } = useApp()
   const items = plan.map((id) => services.find((s) => s.id === id)).filter(Boolean)
-  const stepsOf = (s) => [t('step_docs'), `${t('step_travel')}: ${s.bus.stop} (${s.bus.routes.join(', ')})`, `${t('step_visit')}: ${s.hours}`]
+  const stepsOf = (s) => [t('step_docs'), (s.bus.stop ? `${t('step_travel')}: ${s.bus.stop} (${s.bus.routes.join(', ')})` : `${t('step_travel')}: ${t('ask_facility')}`), `${t('step_visit')}: ${s.hours}`]
   const total = items.length * 3
   const done = items.reduce((n, s) => n + [0, 1, 2].filter((i) => checks[`${s.id}:${i}`]).length, 0)
   const pct = total ? Math.round((done / total) * 100) : 0
@@ -50,7 +50,7 @@ export default function Plan() {
                 <CatIcon cat={s.cat} />
                 <div className="min-w-0 flex-1">
                   <button onClick={() => go('details', s.id)} className="text-left text-lg font-bold text-navy underline-offset-2 hover:underline dark:text-white">{s.name}</button>
-                  <p className="text-sm text-slate-600 dark:text-slate-400">{s.area} · {s.dist} {t('km')}</p>
+                  <p className="text-sm text-slate-600 dark:text-slate-400">{s.area}{s.dist != null ? ` · ${s.dist} ${t('km')}` : ''}</p>
                 </div>
                 <button onClick={() => removePlan(s.id)} className="chip !px-3 text-red-700 dark:text-red-300" aria-label={`${t('remove')} ${s.name}`}><Trash2 size={18} /></button>
               </div>

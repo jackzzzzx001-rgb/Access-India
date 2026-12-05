@@ -37,7 +37,7 @@ export default function Details() {
             </div>
           </div>
           <div className="mt-6 grid gap-3 text-base sm:grid-cols-3">
-            <p className="flex items-center gap-2 rounded-2xl bg-white/15 p-3"><MapPin size={18} />{s.area} · {s.dist} {t('km')}</p>
+            <p className="flex items-center gap-2 rounded-2xl bg-white/15 p-3"><MapPin size={18} />{s.area}{s.dist != null ? ` · ${s.dist} ${t('km')}` : ''}</p>
             <p className="flex items-center gap-2 rounded-2xl bg-white/15 p-3"><Clock size={18} />{s.hours}</p>
             <p className="flex items-center gap-2 rounded-2xl bg-white/15 p-3"><IndianRupee size={18} />{s.cost}</p>
           </div>
@@ -84,7 +84,7 @@ export default function Details() {
         </Sec>
 
         <Sec icon={Bus} title={t('bus')}>
-          <p className="text-lg font-semibold">{s.bus.stop}</p>
+          <p className="text-lg font-semibold">{s.bus.stop || t('ask_facility')}</p>
           <div className="mt-2 flex flex-wrap gap-2">{s.bus.routes.map((r) => <span key={r} className="rounded-lg bg-sky-100 px-3 py-1 font-bold text-sky-900 dark:bg-sky-500/20 dark:text-sky-200">{r}</span>)}</div>
         </Sec>
 
@@ -92,6 +92,15 @@ export default function Details() {
           <p className="text-lg font-semibold">{s.phone}</p>
           <p className="text-slate-700 dark:text-slate-300">{s.address}</p>
         </Sec>
+
+        {s.real && (
+          <div className="card p-5 text-sm">
+            <p className="font-semibold text-teal-800 dark:text-teal-300">{t('official_data')}</p>
+            <p className="mt-1">{t('source_label')}: {s.sourceUrl ? <a className="underline" href={s.sourceUrl} target="_blank" rel="noopener noreferrer">{s.source}</a> : s.source}</p>
+            <p>{t('license_label')}: {s.license || '-'} · {t('as_of')}: {s.asOf || '-'}</p>
+            <p className="mt-2">{t('real_note')}</p>
+          </div>
+        )}
 
         <div className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-950 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100">
           <ShieldAlert className="mt-0.5 shrink-0" size={22} />
