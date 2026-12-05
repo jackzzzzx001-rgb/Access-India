@@ -154,6 +154,7 @@ In this prototype the assistant only matches your words against the local sample
 - Service names and descriptions are in English only.
 - Distances, timings, phone numbers and bus routes are illustrative.
 
+<<<<<<< HEAD
 ## 📥 Using real data
 
 The app ships with sample data, and it can load **official open data** (for example the National Health Portal hospital directory on data.gov.in / AIKosh) with one command:
@@ -165,6 +166,8 @@ node scripts/import-data.mjs --file data-sources/hospitals.csv --cat health --ty
 
 Real listings show an **Official dataset** tag with the source, licence and data date, and replace the sample listings for that state and category. Full steps and dataset sources are in [`data-sources/README.md`](data-sources/README.md). Timings, cost and accessibility are usually missing from official datasets, so the app tells users to call before they go.
 
+=======
+>>>>>>> d160e785abb526e23c4dc900bd5699f2a7c00f79
 ## 🛣️ Roadmap
 
 - Replace sample data with verified government and NGO data, city by city
